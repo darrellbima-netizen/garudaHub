@@ -43,8 +43,20 @@ Route::middleware('auth')->group(function () {
 
     // API endpoints yang sudah ada
     Route::prefix('api')->group(function () {
-        Route::apiResource('projects', ProjectController::class);
-        Route::apiResource('bids', BidController::class);
+        Route::apiResource('projects', ProjectController::class)->names([
+            'index' => 'api.projects.index',
+            'store' => 'api.projects.store',
+            'show' => 'api.projects.show',
+            'update' => 'api.projects.update',
+            'destroy' => 'api.projects.destroy',
+        ]);
+        Route::apiResource('bids', BidController::class)->names([
+            'index' => 'api.bids.index',
+            'store' => 'api.bids.store',
+            'show' => 'api.bids.show',
+            'update' => 'api.bids.update',
+            'destroy' => 'api.bids.destroy',
+        ]);
         Route::post('/bids/{bid}/pick-winner', [BidController::class, 'pickWinner']);
         Route::post('/bids/{bid}/rating', [RatingController::class, 'store']);
         Route::get('/developers/{developer}/ratings', [RatingController::class, 'developerRatings']);
