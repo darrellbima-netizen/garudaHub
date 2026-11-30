@@ -1,0 +1,46 @@
+GARUDHUB - UI SEDERHANA + FITUR RATING
+
+Isi ZIP ini adalah file tambahan/pengganti untuk repository GarudaHub.
+Jangan mengekstrak ZIP ke folder baru. Ekstrak langsung ke root folder
+repository lokal, yaitu folder yang berisi artisan, app, routes, resources.
+
+FILE YANG DITAMBAHKAN:
+- app/Http/Controllers/GarudaHubController.php
+- resources/views/layouts/app.blade.php
+- resources/views/dashboard.blade.php
+- resources/views/projects/index.blade.php
+- resources/views/projects/create.blade.php
+- resources/views/projects/show.blade.php
+
+FILE YANG DIGANTI:
+- routes/web.php
+- resources/views/welcome.blade.php
+- resources/views/auth/login.blade.php
+- app/Http/Controllers/AuthController.php
+
+LANGKAH:
+1. Pastikan branch aktif adalah operation-go-live.
+2. Buat backup file routes/web.php dan AuthController.php jika ingin.
+3. Ekstrak seluruh isi ZIP ini ke root folder garudaHub-git.
+4. Pilih Replace/Overwrite jika Windows menanyakan file yang sama.
+5. Jalankan:
+   php artisan optimize:clear
+   php artisan route:list
+   php artisan test
+6. Jalankan:
+   php artisan serve
+7. Buka http://127.0.0.1:8000
+
+ALUR DEMO:
+- Login sebagai klien.
+- Dashboard -> Proyek -> Buat Proyek.
+- Login sebagai developer di browser/session lain.
+- Buka proyek dan kirim penawaran.
+- Login kembali sebagai klien, pilih developer sebagai pemenang.
+- Berikan rating 1-5 bintang dan komentar.
+- Rating developer juga tampil di daftar penawaran.
+
+CATATAN:
+- File ini tidak menyertakan vendor, .env, database, atau file proyek lain.
+- Tidak menjalankan migration baru. Migration ratings yang sudah ada tetap digunakan.
+- Fitur ini memakai tabel dan nama kolom dari repository yang dikirim.

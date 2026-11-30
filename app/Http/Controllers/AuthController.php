@@ -42,7 +42,7 @@ class AuthController extends Controller
                     'role',
                 ]),
             ])
-            : redirect()->intended('/');
+            : redirect()->intended(route('dashboard'));
     }
 
     // Logout pengguna
