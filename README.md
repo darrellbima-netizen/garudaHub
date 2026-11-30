@@ -94,6 +94,46 @@ Aplikasi dapat diakses melalui `http://127.0.0.1:8000`.
 | PUT/PATCH | `/api/bids/{id}` | Memperbarui penawaran |
 | DELETE | `/api/bids/{id}` | Menghapus penawaran |
 
+## Rating Developer (Operation Go-Live)
+
+Fitur rating memungkinkan klien memberikan penilaian kepada developer yang memenangkan proyek.
+
+Alur penggunaan:
+1. Klien memilih salah satu penawaran sebagai pemenang.
+2. Proyek otomatis ditutup dan penawaran terpilih ditandai sebagai pemenang.
+3. Klien pemilik proyek memberikan rating 1–5 bintang dan komentar opsional.
+4. Rating developer dapat dilihat melalui endpoint profil rating developer.
+
+Endpoint (semua endpoint berada di bawah middleware `auth`):
+
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| POST | `/api/bids/{bid}/pick-winner` | Klien memilih pemenang penawaran |
+| POST | `/api/bids/{bid}/rating` | Klien memberi rating pada penawaran pemenang |
+| GET | `/api/developers/{developer}/ratings` | Melihat rata-rata dan daftar rating developer |
+
+Contoh body untuk memberi rating:
+
+```json
+{
+  "score": 5,
+  "comment": "Pengerjaan bagus dan komunikasi lancar."
+}
+```
+
+Validasi dan pembatasan akses:
+- Hanya klien pemilik proyek yang dapat memilih pemenang dan memberi rating.
+- Rating hanya dapat diberikan kepada penawaran yang berstatus pemenang.
+- Nilai rating harus berupa bilangan bulat 1 sampai 5.
+- Satu penawaran pemenang hanya dapat menerima satu rating.
+- `client_id` dan `developer_id` ditentukan oleh server, bukan dari input pengguna.
+
+Jalankan migration setelah menarik perubahan:
+
+```bash
+php artisan migrate
+```
+
 ## Tujuan Pengembangan
 
 Project ini berfokus pada:

@@ -8,9 +8,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\BidController;
+use App\Http\Controllers\RatingController;
 
 Route::pattern('project', '[0-9]+');
 Route::pattern('bid', '[0-9]+');
+Route::pattern('developer', '[0-9]+');
 
 // Halaman utama
 Route::get('/', function () {
@@ -42,5 +44,10 @@ Route::prefix('api')
         Route::apiResource('projects', ProjectController::class);
 
         Route::apiResource('bids', BidController::class);
+
+        // Pilih pemenang dan fitur rating developer.
+        Route::post('/bids/{bid}/pick-winner', [BidController::class, 'pickWinner']);
+        Route::post('/bids/{bid}/rating', [RatingController::class, 'store']);
+        Route::get('/developers/{developer}/ratings', [RatingController::class, 'developerRatings']);
 
     });

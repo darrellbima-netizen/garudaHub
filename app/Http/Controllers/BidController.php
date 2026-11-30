@@ -6,6 +6,7 @@ use App\Models\Bid;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 
 class BidController extends Controller
 {
@@ -151,6 +152,41 @@ class BidController extends Controller
                 'project',
                 'developer'
             ]),
+        ]);
+    }
+
+
+    // Klien memilih satu developer sebagai pemenang proyek.
+    public function pickWinner(Request $request, int $id)
+    {
+        $user = $request->user();
+
+        abort_unless($user->role === 'klien', 403,
+            'Hanya klien yang dapat memilih pemenang.');
+
+        $result = DB::transaction(function () use ($user, $id) {
+            $bid = Bid::findOrFail($id);
+            $project = Project::whereKey($bid->project_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            abort_unless($project->client_id === $user->id, 403,
+                'Anda hanya dapat memilih pemenang pada proyek milik sendiri.');
+
+            abort_unless($project->status === 'terbuka', 422,
+                'Proyek sudah ditutup atau pemenang sudah dipilih.');
+
+            // Pastikan hanya satu bid yang menjadi pemenang.
+            Bid::where('project_id', $project->id)->update(['is_winner' => false]);
+            $bid->update(['is_winner' => true]);
+            $project->update(['status' => 'ditutup']);
+
+            return $bid->fresh()->load('developer:id,nama,email');
+        });
+
+        return response()->json([
+            'message' => 'Developer berhasil dipilih sebagai pemenang.',
+            'data' => $result,
         ]);
     }
 
